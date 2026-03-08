@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Women's Day</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(#f09aff,#ff4dd0);
+height:100vh;
+}
+
+button{
+margin-top:200px;
+padding:20px 40px;
+font-size:36px;
+border:none;
+border-radius:22px;
+background:white;
+color:#ff1493;
+cursor:pointer;
+}
+
+h1{
+display:none;
+color:white;
+font-size:60px;
+margin-top:40px;
+}
+
+.item{
+position:absolute;
+font-size:38px;
+animation:fall 10s linear;
+}
+
+@keyframes fall{
+0%{top:0%;}
+100%{top:210%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<button onclick="start()">Энд Дар ❤️</button>
+
+<h1 id="text">🌸 Эмэгтэйчүүдийн эрхийг хамгаалах өдрийн мэнд 🌸</h1>
+
+<audio id="music">
+<source src="Chi.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function start(){
+
+document.getElementById("text").style.display="block";
+
+document.getElementById("music").play();
+
+setInterval(function(){
+
+var item=document.createElement("div");
+
+item.className="item";
+
+var icons=["❤️","🌸","🥰","😘"];
+
+item.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+
+item.style.left=Math.random()*100+"%";
+
+document.body.appendChild(item);
+
+setTimeout(function(){
+item.remove();
+},4000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>
